@@ -91,3 +91,5 @@ else
     fi
 fi
 ```
+
+Now Ubuntu 22.04 is installed, so go [install ROS](https://docs.ros.org/en/humble/Installation/Ubuntu-Install-Debs.html)
