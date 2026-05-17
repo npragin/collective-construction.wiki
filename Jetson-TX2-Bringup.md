@@ -65,12 +65,12 @@ To use modern version of ROS2 we use Distrobox as a compatibility layer, auto fo
 sudo apt-get install -y flatpak curl neofetch
 curl -s https://raw.githubusercontent.com/89luca89/distrobox/main/install | sudo sh
 ```
-Then run the following to create our default jazzy image:
+Then run the following to create our default humble image:
 ```
 distrobox create -i nvcr.io/nvidia/l4t-cuda:12.2.2-devel-arm64-ubuntu22.04 humble --name humble --additional-flags "--runtime=nvidia"
 distrobox enter humble
 ```
-Finally, we set up bash to automatically activate the Ubuntu 24.04 environment upon login.  This is entirely for convenience, so that the Jetson will act as if natively running Ubuntu 24.04.
+Finally, we set up bash to automatically activate the Ubuntu 22.04 environment upon login.  This is entirely for convenience, so that the Jetson will act as if natively running Ubuntu 22.04.
 
 **Note:** This will mean that when you login you are actually inside a docker container with lots of fancy forwarding, not the host.  If you want to open a host shell, run the command `spawn-host`, which will open a terminal session on the base OS.
 
