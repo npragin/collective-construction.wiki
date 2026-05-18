@@ -55,7 +55,7 @@ sudo apt install -y nvidia-container-toolkit nvidia-container-runtime nvidia-doc
 sudo reboot
 ```
 ## Performance
-Set `jetson_clocks` to run by default with systemd
+Set `jetson_clocks` to run by default by creating a systemd service:
 ```
 sudo tee /etc/systemd/system/jetson_clocks.service > /dev/null << 'EOF'
 [Unit]
@@ -71,7 +71,7 @@ RemainAfterExit=yes
 WantedBy=multi-user.target
 EOF
 ```
-Then enable the service
+Then enable and start the service:
 ```
 sudo systemctl daemon-reload
 sudo systemctl enable jetson_clocks.service
