@@ -44,13 +44,13 @@ sudo apt install -y python3-pip nano git
 sudo pip3 install -U jetson-stats
 sudo apt autoremove -y
 sudo systemctl set-default multi-user.target
-sudo groupadd docker
-sudo usermod -aG docker $USER
 rm -rf Desktop/ Downloads/ Music/ Public/ Templates/ Documents/ Pictures/ Videos/ examples.desktop setup.sh
 ```
 Note that disables graphical login.  To get back to a desktop after reboot, login then run `startx`.
 ## Docker Setup
 ```
+sudo groupadd docker
+sudo usermod -aG docker $USER
 sudo apt install -y nvidia-container-toolkit nvidia-container-runtime nvidia-docker2
 sudo reboot
 ```
