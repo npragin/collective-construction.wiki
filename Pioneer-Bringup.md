@@ -1,6 +1,6 @@
 ### Installing AriaCoda and ROS Interface
 ```
-sudo apt install -y doxygen ros-jazzy-rmw-zenoh-cpp libboost-dev ros-dev-tools ros-jazzy-tf2-ros
+sudo apt install -y doxygen ros-jazzy-rmw-zenoh-cpp libboost-dev ros-dev-tools ros-jazzy-tf2 ros-jazzy-tf2-ros ros-jazzy-tf2-geometry-msgs
 source /opt/ros/jazzy/setup.bash
 mkdir -p ~/construction_ws/lib
 mkdir -p ~/construction_ws/src
