@@ -55,10 +55,30 @@ sudo apt install -y nvidia-container-toolkit nvidia-container-runtime nvidia-doc
 sudo reboot
 ```
 ## Performance
-Upon reboot, run
+Set `jetson_clocks` to run by default with systemd
 ```
-sudo nvpmodel -m 0 && sudo jetson_clocks
+sudo tee /etc/systemd/system/jetson_clocks.service > /dev/null << 'EOF'
+[Unit]
+Description=Maximize Jetson Performance Clocks
+After=nvpmodel.service
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/jetson_clocks
+RemainAfterExit=yes
+
+[Install]
+WantedBy=multi-user.target
+EOF
 ```
+Then enable the service
+```
+sudo systemctl daemon-reload
+sudo systemctl enable jetson_clocks.service
+sudo systemctl start --now jetson_clocks.service
+
+```
+
 ## Distrobox
 To use modern version of ROS2 we use Distrobox as a compatibility layer, auto forwarding devices, networking, and user home directories while providing a Ubuntu 24.04 userspace.  First, we install Distrobox and required dependencies using:
 ```
