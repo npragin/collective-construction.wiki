@@ -60,12 +60,17 @@ Upon reboot, run
 sudo nvpmodel -m 0 && sudo jetson_clocks
 ```
 ## Distrobox
-To use modern version of ROS2 we use Distrobox as a compatibility layer, auto forwarding devices, networking, and user home directories while providing a Ubuntu 22.04 userspace.  First, we install Distrobox and required dependencies using:
+To use modern version of ROS2 we use Distrobox as a compatibility layer, auto forwarding devices, networking, and user home directories while providing a Ubuntu 24.04 userspace.  First, we install Distrobox and required dependencies using:
 ```
 sudo apt-get install -y flatpak curl neofetch
 curl -s https://raw.githubusercontent.com/89luca89/distrobox/main/install | sudo sh
 ```
-Then run the following to create our default image:
+Then run the following to prep for entering the host shell from within the container:
+```
+ssh-keygen
+ssh-copy-id localhost
+```
+Next run the following to create our default image:
 ```
 distrobox create -i ros:jazzy-ros-core --name jazzy
 distrobox enter humble
@@ -76,20 +81,18 @@ Finally, we set up bash to automatically activate the Ubuntu 24.04 environment u
 
 ```
 if [[ -n $CONTAINER_ID ]]; then
-    if [[ "$CONTAINER_ID" == "host" ]]; then
-        export PS1='\[\e[0m\]\u@\h \W\\$ \[\e[0m\]'
-    else
-	    export PS1="📦 $PS1"
+    if [[ "$CONTAINER_ID" != "host" ]]; then
+        export PS1="📦 $PS1"
         source /opt/ros/jazzy/setup.bash
         alias jtop="distrobox-host-exec jtop"
-        alias spawn-host="distrobox-host-exec env CONTAINER_ID=host /bin/bash --login -i"
+        alias spawn-host="distrobox-host-exec ssh -t jetson@localhost 'export CONTAINER_ID="host"; exec /bin/bash --login'"
     fi
 else
-    if distrobox list | grep -q -w "humble"; then  
-        export PS1='\[\e[0m\]\u@\h \W\\$ \[\e[0m\]'
+    if distrobox list | grep -q -w "jazzy"; then
         exec distrobox-enter jazzy
+    else
+        alias db="distrobox"
     fi
 fi
 ```
 
-Now Ubuntu 24.04 is installed, so go [install ROS](https://docs.ros.org/en/humble/Installation/Ubuntu-Install-Debs.html)
