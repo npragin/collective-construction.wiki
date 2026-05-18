@@ -7,7 +7,9 @@ git clone https://github.com/realsenseai/librealsense.git
 ```
 
 ## udev Rules
+Run the following in the host shell, accessible with `spawn-host`
 ```
+cd ~/construction_ws/lib/librealsense
 sudo cp config/99-realsense-libusb.rules /etc/udev/rules.d/
 sudo udevadm control --reload-rules && sudo udevadm trigger
 ```
