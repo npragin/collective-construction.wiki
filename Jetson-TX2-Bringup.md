@@ -80,16 +80,16 @@ if [[ -n $CONTAINER_ID ]]; then
         export PS1='\[\e[0m\]\u@\h \W\\$ \[\e[0m\]'
     else
 	    export PS1="📦 $PS1"
-        source /opt/ros/humble/setup.bash
+        source /opt/ros/jazzy/setup.bash
         alias jtop="distrobox-host-exec jtop"
         alias spawn-host="distrobox-host-exec env CONTAINER_ID=host /bin/bash --login -i"
     fi
 else
     if distrobox list | grep -q -w "humble"; then  
         export PS1='\[\e[0m\]\u@\h \W\\$ \[\e[0m\]'
-        exec distrobox-enter humble
+        exec distrobox-enter jazzy
     fi
 fi
 ```
 
-Now Ubuntu 22.04 is installed, so go [install ROS](https://docs.ros.org/en/humble/Installation/Ubuntu-Install-Debs.html)
+Now Ubuntu 24.04 is installed, so go [install ROS](https://docs.ros.org/en/humble/Installation/Ubuntu-Install-Debs.html)
